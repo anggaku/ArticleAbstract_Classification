@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Results{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="row">
+      <div class="col mt-3 mb-3">
+        <h4 class="border-bottom">Abstract Classification Results</h4>
+      </div>
+    </div>
+
+    <div class="card">
+        <h6 class="card-header">Abstract</h6>
+        <div class="card-body">
+            <p class="card-text" style="font-size: 14px;">{{abstraknya}}</p>
+            <p class="card-text mb-1 fw-bold" style="font-size: 14px;">English Translation:</p>
+            <p class="card-text" style="font-size: 14px;">{{translated}}</p>
+        </div>
+    </div>
+
+    <div class="alert alert-info p-3 mt-3" role="alert">
+        <h6 class="alert-heading">Label Description</h6>
+        <hr>
+        <p class="mb-0">Business: 0; Law: 1; Health: 2; Computer: 3; Communication: 4; Mathematics: 5; Education: 6; Agriculture: 7; Engineering: 8</p>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col">
+            <div class="card">
+                <div class="card-body">
+                  <h5 class="card-title">Two Highest Probability Results:</h5>
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <th scope="col">Label</th>
+                        <th scope="col">Category</th>
+                        <th scope="col">Probability</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                    {% for hasil in hasil_predict %}
+                      <tr>
+                        <td>{{hasil[0]}}</td>
+                        <td>{{hasil[2]}}</td>
+                        <td>{{hasil[1]}}</td>
+                      </tr>
+                    {% endfor %}
+                    </tbody>
+                  </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kolom 2: kata kunci relevan -->
+        <div class="col">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Relevant Keywords Extracted:</h5>
+                    {% if keywords %}
+                    <ul class="list-group list-group-flush" style="max-height: 200px; overflow-y: auto;">
+                        {% for kata in keywords %}
+                          <li class="list-group-item">{{ kata }}</li>
+                        {% endfor %}
+                    </ul>
+                    {% else %}
+                      <p class="text-muted">No relevant keywords found.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="card text-center">
+                <div class="card-body">
+                  <h5 class="card-title">Abstract prediction results are more dominant to:</h5>
+                  <div class="alert alert-success fw-bold" style="width: 250px; margin: auto;" role="alert">
+                    {{dominan}} 
+                    <p class="mb-0">{{nilai_probabilitas}}</p>
+                  </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+<!-- <p>Abstrak</p>
+<p>{{abstraknya}}</p>
+
+<table>
+    <tr>
+      <th>Label Category</th>
+      <th>Probability Prediction</th>
+    </tr>
+    {% for hasil in hasil_predict %}
+    <tr>
+        <td>{{hasil[0]}}</td>
+        <td>{{hasil[1]}}</td>
+    </tr>
+    {% endfor %}
+  </table>
+
+<h1>Hasil probabilitas dari abstrak artikel tersebut lebih dominan ke {{dominan}}</h1> -->
